@@ -128,6 +128,8 @@ export const projects = [
       'One delivery per destination, each with its own state machine, idempotency keys, Retry-After handling, bounded backoff and a reconciliation-required state instead of a silent duplicate post.',
       'Built and run on free tiers end to end: Render for the API, Neon for PostgreSQL, Cloudflare Pages for the dashboard, with a render.yaml blueprint as the whole API configuration.',
       'Arabic first: RTL layout, Arabic punctuation, mixed-direction text, and an assistant that keeps the dialect you wrote in.',
+      'The AI assistant sits behind a provider interface: the public demo runs a rule-based provider, and the docs cover plugging in a model.',
+      'The public demo runs without the worker and without platform credentials, so scheduling and publishing are shown but not executed.',
       'GitHub Actions CI runs lint, format check, typecheck, build and the full test suite against PostgreSQL and Redis.',
     ],
     tech: ['nestjs', 'typescript', 'prisma', 'postgres', 'redis', 'bullmq', 'cloudinary', 'react', 'vite', 'tailwind', 'docker'],
@@ -153,14 +155,14 @@ export const projects = [
     year: 'Personal project',
     summary: 'A NestJS marketplace API with JWT auth, product listings and Stripe Checkout.',
     description:
-      'A NestJS backend with Prisma and PostgreSQL where users sign in and list products, with a Next.js frontend folder alongside it. The repository has no README yet, so this description is limited to what the code shows.',
+      'A NestJS backend with Prisma and PostgreSQL where users sign in and list products, with a React frontend folder alongside it. Its README is a single line, so this description is limited to what the code shows.',
     features: [
       'Authentication with Passport and JWT.',
       'Product endpoints, image upload and a real-time Socket.IO gateway.',
       'Stripe Checkout session creation and a webhook endpoint.',
     ],
     highlights: ['Unit tests (Jest) across the auth, users, products and checkout modules.'],
-    tech: ['nestjs', 'typescript', 'prisma', 'postgres', 'jwt', 'stripe', 'socketio', 'jest', 'nextjs', 'rest'],
+    tech: ['nestjs', 'typescript', 'prisma', 'postgres', 'jwt', 'stripe', 'socketio', 'jest', 'react', 'rest'],
     status: { label: 'Source on GitHub', tone: 'code' },
     image: { src: null, alt: '' },
     cover: { variant: 'bars', tone: 'ink', word: 'Checkout' },
@@ -286,8 +288,8 @@ export const FILTERS = [
   'typescript',
   'node',
   'postgres',
-  'openai',
-  'vitest',
+  'gemini',
+  'prisma',
 ]
 export const filterOptions = FILTERS.filter((id) =>
   visibleProjects.some((p) => p.tech.includes(id)),
