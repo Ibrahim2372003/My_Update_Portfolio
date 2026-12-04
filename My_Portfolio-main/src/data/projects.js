@@ -134,6 +134,7 @@ export const projects = [
     status: { label: 'Live demo', tone: 'live' },
     image: {
       src: '/projects/social-media-studio-composer.png',
+      fit: 'contain',
       alt: 'Social Media Studio: the writing workspace with the AI assistant, version history and target platforms',
       extra: [
         {

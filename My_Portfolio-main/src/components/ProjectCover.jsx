@@ -107,9 +107,13 @@ export default function ProjectCover({ project, className = '', label = true }) 
   const { cover, name, year } = project
   const t = TONES[cover.tone] || TONES.ink
   // A real screenshot always wins when one is configured.
+  // image.fit: 'contain' keeps the whole window visible and letterboxes it on the
+  // tint background when the frame's aspect differs (used where cropping would
+  // cut text mid-word). Without it the screenshot fills the frame as before.
   if (project.image?.src) {
+    const fit = project.image.fit === 'contain' ? 'bg-tint object-contain' : 'object-cover'
     // eslint-disable-next-line @next/next/no-img-element
-    return <img src={project.image.src} alt={project.image.alt || `${name} screenshot`} className={`h-full w-full object-cover ${className}`} />
+    return <img src={project.image.src} alt={project.image.alt || `${name} screenshot`} className={`h-full w-full ${fit} ${className}`} />
   }
   return (
     <div
