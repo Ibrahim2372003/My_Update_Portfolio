@@ -153,6 +153,22 @@ export default function ProjectModal({ list, slug, origin, dir, onClose, onNavig
                 {project.description}
               </m.p>
 
+              {/* Optional extra screenshots, configured in projects.js image.extra. */}
+              {project.image?.extra?.length > 0 && (
+                <m.div {...item(2, dir)} className="mt-7 space-y-4">
+                  {project.image.extra.map((shot) => (
+                    // eslint-disable-next-line @next/next/no-img-element
+                    <img
+                      key={shot.src}
+                      src={shot.src}
+                      alt={shot.alt || `${project.name} screenshot`}
+                      loading="lazy"
+                      className="w-full border border-ink/10"
+                    />
+                  ))}
+                </m.div>
+              )}
+
               <m.div {...item(3, dir)} className="mt-9">
                 <h3 className="label-mono mb-4">Key features</h3>
                 <ol className="border-t border-ink/10">
