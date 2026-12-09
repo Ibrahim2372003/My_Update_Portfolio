@@ -1,92 +1,37 @@
-'use client'
-import { createContext, useContext, useEffect, useState } from 'react'
-import { AnimatePresence, m } from 'framer-motion'
-import { ease } from '@/lib/motion'
-
-const IntroContext = createContext(true)
-// Hero waits on this so its entrance plays as the curtain lifts.
-export const useIntroReady = () => useContext(IntroContext)
-
 // One-time (per browser session) black curtain: monogram, a red line drawing,
-// then the curtain lifts as the hero begins. Skipped for reduced motion and
-// repeat visits. Total blocking time is ~1.1s and the page underneath is
-// already server-rendered.
+// then the curtain lifts as the page underneath appears.
+//
+// CSS-driven on purpose. The previous version was a framer-motion client
+// component, so the curtain could not start until React had hydrated and the
+// hold timer could not start before that either: on a mid-range phone the
+// overlay was still covering the page at ~5.5s. Everything here now runs off
+// the CSS timeline from first paint, and the whole thing is over in ~1.25s.
+// Repeat visits and reduced-motion visitors never see it (see globals.css).
+
 export default function Intro({ children }) {
-  const [phase, setPhase] = useState('pending') // pending -> playing -> done
-  const [ready, setReady] = useState(false)
-
-  useEffect(() => {
-    let seen = false
-    try {
-      seen = sessionStorage.getItem('intro-seen') === '1'
-    } catch {}
-    const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches
-    if (seen || reduce) {
-      // 'gone' unmounts the whole AnimatePresence subtree at once. Using the
-      // animated 'done' path here left the SSR curtain stuck on screen
-      // (its exit never fired on a same-tab reload).
-      setPhase('gone')
-      setReady(true)
-      return
-    }
-    try {
-      sessionStorage.setItem('intro-seen', '1')
-    } catch {}
-    setPhase('playing')
-    const t = setTimeout(() => {
-      setReady(true)
-      setPhase('done')
-    }, 1250)
-    return () => clearTimeout(t)
-  }, [])
-
   return (
-    <IntroContext.Provider value={ready}>
+    <>
       {children}
-      {phase !== 'gone' && (
-        <AnimatePresence>
-          {phase !== 'done' && (
-          <m.div
-            key="intro"
-            aria-hidden="true"
-            className="intro-overlay fixed inset-0 z-[90] flex items-center justify-center bg-ink on-dark"
-            exit={{ y: '-100%', transition: { duration: 0.85, ease: ease.inOut } }}
-          >
-            {phase === 'playing' && (
-              <div className="flex flex-col items-center">
-                <div className="overflow-hidden pb-2">
-                  <m.span
-                    className="block font-display text-7xl leading-none text-white sm:text-8xl"
-                    initial={{ y: '110%' }}
-                    animate={{ y: '0%' }}
-                    transition={{ duration: 0.9, ease: ease.outExpo }}
-                  >
-                    IM<span className="text-red">.</span>
-                  </m.span>
-                </div>
-                <m.span
-                  className="mt-3 block h-px w-40 origin-left bg-red"
-                  initial={{ scaleX: 0 }}
-                  animate={{ scaleX: 1 }}
-                  transition={{ duration: 0.9, ease: ease.outExpo, delay: 0.25 }}
-                />
-                <m.span
-                  className="mt-4 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted-dark"
-                  initial={{ opacity: 0 }}
-                  animate={{ opacity: 1 }}
-                  transition={{ delay: 0.5, duration: 0.5 }}
-                >
-                  Ibrahim Mohammed
-                </m.span>
-              </div>
-            )}
-          </m.div>
-          )}
-        </AnimatePresence>
-      )}
-      <noscript>
-        <style>{'.intro-overlay{display:none!important}'}</style>
-      </noscript>
-    </IntroContext.Provider>
+      <div
+        aria-hidden="true"
+        className="intro-overlay fixed inset-0 z-[90] flex items-center justify-center bg-ink on-dark"
+      >
+        <div className="flex flex-col items-center">
+          <div className="overflow-hidden pb-2">
+            <span className="intro-mark block font-display text-7xl leading-none text-white sm:text-8xl">
+              IM<span className="text-red">.</span>
+            </span>
+          </div>
+          <span className="intro-rule mt-3 block h-px w-40 bg-red" />
+          <span className="intro-name mt-4 font-mono text-[0.7rem] uppercase tracking-[0.2em] text-muted-dark">
+            Ibrahim Mohammed
+          </span>
+        </div>
+        {/* No hydration needed: marks the curtain as seen on this visit. */}
+        <script
+          dangerouslySetInnerHTML={{ __html: "try{sessionStorage.setItem('intro-seen','1')}catch(e){}" }}
+        />
+      </div>
+    </>
   )
 }
