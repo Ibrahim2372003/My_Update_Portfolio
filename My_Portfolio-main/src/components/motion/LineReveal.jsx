@@ -6,6 +6,8 @@ import { dur, ease } from '@/lib/motion'
 // Headline "mask reveal": every line rises out of its own clipped wrapper.
 // `lines` is an array of nodes (or arrays of {t, accent}). `play` lets the hero
 // hold the animation until the intro curtain lifts; otherwise it triggers in view.
+// `reveal={false}` skips the mask entirely: the line is painted in its final
+// position from the first frame, so it can be the LCP element.
 export default function LineReveal({
   as = 'h2',
   lines,
@@ -14,6 +16,7 @@ export default function LineReveal({
   label,
   lineClassName = '',
   play,
+  reveal = true,
   delay = 0,
   step = 0.09,
 }) {
@@ -27,7 +30,7 @@ export default function LineReveal({
         <span key={i} aria-hidden={label ? true : undefined} className="block overflow-hidden pb-[0.12em] -mb-[0.12em]">
           <m.span
             className={`block will-change-transform ${lineClassName}`}
-            initial={{ y: '112%' }}
+            initial={reveal ? { y: '112%' } : false}
             animate={{ y: run ? '0%' : '112%' }}
             transition={{ duration: dur.hero, ease: ease.outExpo, delay: delay + i * step }}
           >
