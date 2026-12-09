@@ -39,7 +39,7 @@ export default function Experience() {
                 aria-hidden
                 className="absolute left-0 top-[0.55rem] z-10 h-[11px] w-[11px] border border-ink bg-white lg:left-[13.5rem] lg:-ml-[5px]"
                 initial={{ scale: 0, backgroundColor: '#ffffff' }}
-                whileInView={{ scale: 1, backgroundColor: '#8B0000', borderColor: '#8B0000' }}
+                whileInView={{ scale: 1, backgroundColor: '#C1121F', borderColor: '#C1121F' }}
                 viewport={{ once: true, amount: 1 }}
                 transition={{ duration: 0.5, ease: ease.outExpo }}
               />

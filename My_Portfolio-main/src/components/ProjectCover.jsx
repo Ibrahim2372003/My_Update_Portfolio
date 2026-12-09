@@ -8,9 +8,9 @@ import { ease } from '@/lib/motion'
 // Replace one by setting `image.src` in src/data/projects.js.
 
 const TONES = {
-  ink: { bg: 'bg-ink', fg: 'text-white', sub: 'text-white/60', stroke: '#FFFFFF', dim: 'rgba(255,255,255,0.22)', accent: '#8B0000' },
-  paper: { bg: 'bg-white', fg: 'text-ink', sub: 'text-ink/55', stroke: '#111111', dim: 'rgba(17,17,17,0.18)', accent: '#8B0000' },
-  tint: { bg: 'bg-tint', fg: 'text-ink', sub: 'text-ink/55', stroke: '#111111', dim: 'rgba(17,17,17,0.2)', accent: '#8B0000' },
+  ink: { bg: 'bg-ink', fg: 'text-white', sub: 'text-white/60', stroke: '#FFFFFF', dim: 'rgba(255,255,255,0.22)', accent: '#E8413C' },
+  paper: { bg: 'bg-white', fg: 'text-ink', sub: 'text-ink/55', stroke: '#111111', dim: 'rgba(17,17,17,0.18)', accent: '#C1121F' },
+  tint: { bg: 'bg-tint', fg: 'text-ink', sub: 'text-ink/55', stroke: '#111111', dim: 'rgba(17,17,17,0.2)', accent: '#C1121F' },
 }
 
 // Children animate through variants propagated from the <m.svg> container, which

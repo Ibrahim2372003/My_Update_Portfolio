@@ -8,8 +8,10 @@
 :root {
   --ink: 17 17 17; /* #111111 */
   --paper: 255 255 255; /* #FFFFFF */
-  --red: 139 0 0; /* #8B0000 */
-  --red-deep: 110 0 0; /* pressed state */
+  --red: 193 18 31; /* #C1121F  accent on white surfaces */
+  --red-deep: 158 15 25; /* #9E0F19  pressed state */
+  --red-on-dark: 232 65 60; /* #E8413C  accent on black surfaces */
+  --red-deep-on-dark: 210 52 48; /* #D23430  pressed state on black */
   --tint: 245 245 245; /* #F5F5F5  neutral, no rose */
   --muted: 89 89 89; /* #595959  ~7:1 on white */
   --muted-dark: 176 176 176; /* #B0B0B0 on #111111 */
@@ -20,6 +22,14 @@
   --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
   --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
   --header-h: 4rem;
+}
+
+/* Black surfaces carry .on-dark (header, footer, ticker, dark cards, intro).
+   There the accent switches to the lighter red so it clears AA on #111111
+   instead of sinking into it. */
+.on-dark {
+  --red: var(--red-on-dark);
+  --red-deep: var(--red-deep-on-dark);
 }
 
 html {
