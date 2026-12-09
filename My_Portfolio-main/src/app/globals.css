@@ -219,3 +219,72 @@ body {
 .scroll-locked {
   overflow: hidden;
 }
+
+/* ------------------------------------------------------------------ */
+/* First-visit intro curtain (see src/components/motion/Intro.jsx)     */
+/* Runs off the CSS timeline so it starts at first paint instead of    */
+/* after hydration: ~1.25s in total, then it is gone for the session.  */
+/* ------------------------------------------------------------------ */
+.intro-overlay {
+  animation: intro-lift 0.5s var(--ease-in-out) 0.75s forwards;
+}
+.intro-mark,
+.intro-rule,
+.intro-name {
+  animation-fill-mode: both;
+  animation-timing-function: var(--ease-out-expo);
+}
+.intro-mark {
+  animation-name: intro-rise;
+  animation-duration: 0.5s;
+}
+.intro-rule {
+  animation-name: intro-draw;
+  animation-duration: 0.5s;
+  animation-delay: 0.15s;
+  transform-origin: left;
+}
+.intro-name {
+  animation-name: intro-fade;
+  animation-duration: 0.4s;
+  animation-delay: 0.3s;
+}
+@keyframes intro-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes intro-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+/* Already seen this session (flag set by an inline script before paint). */
+html[data-intro='seen'] .intro-overlay {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay {
+    display: none;
+  }
+}

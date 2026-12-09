@@ -1,0 +1,280 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ------------------------------------------------------------------ */
+/* Design tokens (approved palette). Channels are space-separated RGB. */
+/* ------------------------------------------------------------------ */
+:root {
+  --ink: 17 17 17; /* #111111 */
+  --paper: 255 255 255; /* #FFFFFF */
+  --red: 139 0 0; /* #8B0000 */
+  --red-deep: 110 0 0; /* pressed state */
+  --tint: 245 245 245; /* #F5F5F5  neutral, no rose */
+  --muted: 89 89 89; /* #595959  ~7:1 on white */
+  --muted-dark: 176 176 176; /* #B0B0B0 on #111111 */
+  --line: 229 229 229;
+  --line-dark: 52 52 52;
+
+  /* Motion tokens (mirrored in src/lib/motion.js) */
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --header-h: 4rem;
+}
+
+html {
+  scroll-padding-top: calc(var(--header-h) + 1rem);
+  -webkit-text-size-adjust: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  html {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  font-family: var(--font-body), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+::selection {
+  background: rgb(var(--red));
+  color: #fff;
+}
+
+/* Focus: dark red ring on white, white ring on black surfaces. */
+:focus-visible {
+  outline: 2px solid rgb(var(--red));
+  outline-offset: 3px;
+  border-radius: 2px;
+}
+.on-dark :focus-visible,
+.on-dark:focus-visible {
+  outline-color: #fff;
+}
+
+/* Skip link */
+.skip-link {
+  position: fixed;
+  left: 1rem;
+  top: -4rem;
+  z-index: 100;
+  background: rgb(var(--paper));
+  color: rgb(var(--ink));
+  padding: 0.75rem 1rem;
+  font-weight: 600;
+  transition: top 0.2s var(--ease-out-expo);
+}
+.skip-link:focus {
+  top: 1rem;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reusable patterns                                                   */
+/* ------------------------------------------------------------------ */
+@layer components {
+  .label-mono {
+    @apply font-mono text-[0.72rem] uppercase tracking-[0.14em] text-muted;
+  }
+  .display {
+    @apply font-display font-normal leading-[0.98] tracking-[-0.015em];
+  }
+  /* Underline that draws in from the left on hover/focus. */
+  .link-draw {
+    background-image: linear-gradient(currentColor, currentColor);
+    background-repeat: no-repeat;
+    background-position: 0 100%;
+    background-size: 0% 1px;
+    transition: background-size 0.45s var(--ease-out-expo);
+  }
+  .link-draw:hover,
+  .link-draw:focus-visible,
+  a:hover > .link-draw,
+  button:hover > .link-draw {
+    background-size: 100% 1px;
+  }
+  .link-draw-static {
+    background-size: 100% 1px;
+  }
+  .btn {
+    @apply relative inline-flex min-h-[2.75rem] items-center justify-center gap-2 px-6 py-3 text-[0.95rem] font-medium tracking-wide transition-colors duration-200;
+    border-radius: 2px;
+  }
+  .btn-primary {
+    @apply bg-red text-white hover:bg-red-deep active:bg-red-deep;
+  }
+  .btn-outline {
+    @apply border border-ink text-ink hover:bg-ink hover:text-white;
+  }
+  .btn-ghost-dark {
+    @apply border border-white/30 text-white hover:border-white hover:bg-white hover:text-ink;
+  }
+  .btn[aria-disabled='true'] {
+    @apply cursor-not-allowed border border-dashed border-line bg-transparent text-muted hover:bg-transparent hover:text-muted;
+  }
+}
+
+/* Ticker (CSS only; paused when hovered, hidden from motion if reduced). */
+@keyframes ticker {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+.ticker-track {
+  animation: ticker 38s linear infinite;
+  will-change: transform;
+}
+.ticker:hover .ticker-track,
+.ticker:focus-within .ticker-track {
+  animation-play-state: paused;
+}
+
+/* Reflection sweep: a quiet black sheen crossing the page every ~16s.
+   Sits above page content, below the header (z-60) and dialog (z-70). */
+.sweep-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 40;
+  pointer-events: none;
+  overflow: hidden;
+}
+.sweep-overlay::before {
+  content: '';
+  position: absolute;
+  top: -25%;
+  bottom: -25%;
+  left: 0;
+  width: 30%;
+  background: linear-gradient(
+    100deg,
+    transparent 0%,
+    rgba(17, 17, 17, 0.018) 22%,
+    rgba(17, 17, 17, 0.045) 40%,
+    rgba(17, 17, 17, 0.075) 50%,
+    rgba(17, 17, 17, 0.045) 60%,
+    rgba(17, 17, 17, 0.018) 78%,
+    transparent 100%
+  );
+  filter: blur(7px);
+  transform: translateX(-180%) skewX(-10deg);
+  animation: sweep 16s var(--ease-in-out) infinite;
+  will-change: transform;
+}
+@keyframes sweep {
+  0% {
+    transform: translateX(-180%) skewX(-10deg);
+  }
+  24% {
+    transform: translateX(500%) skewX(-10deg);
+  }
+  100% {
+    transform: translateX(500%) skewX(-10deg);
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+.caret {
+  animation: blink 1.1s steps(1) infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+  .ticker-track {
+    animation: none !important;
+  }
+}
+
+/* Lock page scroll while a dialog is open (class toggled by useScrollLock). */
+.scroll-locked {
+  overflow: hidden;
+}
+
+/* ------------------------------------------------------------------ */
+/* First-visit intro curtain (see src/components/motion/Intro.jsx)     */
+/* Runs off the CSS timeline so it starts at first paint instead of    */
+/* after hydration: ~1.25s in total, then it is gone for the session.  */
+/* ------------------------------------------------------------------ */
+.intro-overlay {
+  animation: intro-lift 0.5s var(--ease-in-out) 0.75s forwards;
+}
+.intro-mark,
+.intro-rule,
+.intro-name {
+  animation-fill-mode: both;
+  animation-timing-function: var(--ease-out-expo);
+}
+.intro-mark {
+  animation-name: intro-rise;
+  animation-duration: 0.5s;
+}
+.intro-rule {
+  animation-name: intro-draw;
+  animation-duration: 0.5s;
+  animation-delay: 0.15s;
+  transform-origin: left;
+}
+.intro-name {
+  animation-name: intro-fade;
+  animation-duration: 0.4s;
+  animation-delay: 0.3s;
+}
+@keyframes intro-rise {
+  from {
+    transform: translateY(110%);
+  }
+  to {
+    transform: translateY(0);
+  }
+}
+@keyframes intro-draw {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes intro-fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes intro-lift {
+  to {
+    transform: translateY(-100%);
+    visibility: hidden;
+  }
+}
+/* Already seen this session (flag set by an inline script before paint). */
+html[data-intro='seen'] .intro-overlay {
+  display: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .intro-overlay {
+    display: none;
+  }
+}

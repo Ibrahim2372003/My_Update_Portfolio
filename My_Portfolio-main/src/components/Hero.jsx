@@ -3,12 +3,10 @@ import { useRef } from 'react'
 import { m } from 'framer-motion'
 import { hero } from '@/data/profile'
 import { visibleProjects } from '@/data/projects'
-import { rise } from '@/lib/motion'
 import LineReveal from '@/components/motion/LineReveal'
 import Magnetic from '@/components/motion/Magnetic'
 import CountUp from '@/components/motion/CountUp'
 import DrawLine from '@/components/motion/DrawLine'
-import { useIntroReady } from '@/components/motion/Intro'
 import { ArrowDown, ArrowRight } from '@/components/ui/Icons'
 
 // Verified tech from the résumé and project repositories.
@@ -33,7 +31,6 @@ const plus = (hex) =>
   )}")`
 
 export default function Hero() {
-  const ready = useIntroReady()
   const ref = useRef(null)
   const live = visibleProjects.filter((p) => p.links.live).length
 
@@ -47,8 +44,6 @@ export default function Hero() {
     el.style.setProperty('--on', '1')
   }
   const onLeave = () => ref.current?.style.setProperty('--on', '0')
-
-  const state = ready ? 'show' : 'hidden'
 
   return (
     <section
@@ -76,18 +71,12 @@ export default function Hero() {
 
       <div className="mx-auto flex w-full max-w-page flex-1 flex-col justify-center px-5 pb-10 pt-12 sm:px-8 lg:px-10">
         {/* Eyebrow */}
-        <m.div
-          className="mb-7 flex items-center gap-4 sm:mb-10"
-          variants={rise}
-          initial="hidden"
-          animate={state}
-          custom={0}
-        >
+        <div className="mb-7 flex items-center gap-4 sm:mb-10">
           <span className="h-1.5 w-1.5 bg-red" aria-hidden />
           <span className="label-mono !text-ink">{hero.eyebrow}</span>
           <span className="hidden h-px w-16 bg-ink/20 sm:block" aria-hidden />
           <span className="label-mono hidden sm:inline">Open to junior roles and internships</span>
-        </m.div>
+        </div>
 
         {/* Headline: three masked lines; the accent word is the signature red. */}
         <LineReveal
@@ -95,7 +84,8 @@ export default function Hero() {
           id="hero-title"
           label={hero.lines.map((l) => l.map((x) => x.t).join('')).join(' ')}
           lines={hero.lines}
-          play={ready}
+          play={true}
+          reveal={false}
           delay={0.12}
           className="display text-[clamp(2.2rem,10.4vw,10.5rem)] text-ink"
         />
@@ -104,7 +94,7 @@ export default function Hero() {
         <m.div
           className="mt-8 h-px w-full origin-left bg-ink/15 sm:mt-12"
           initial={{ scaleX: 0 }}
-          animate={{ scaleX: ready ? 1 : 0 }}
+          animate={{ scaleX: 1 }}
           transition={{ duration: 1.4, ease: [0.22, 1, 0.36, 1], delay: 0.5 }}
         >
           <span className="block h-px w-24 bg-red" />
@@ -112,22 +102,10 @@ export default function Hero() {
 
         <div className="mt-8 grid gap-10 sm:mt-10 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-6">
-            <m.p
-              className="max-w-xl text-[1.05rem] leading-relaxed text-ink/80 sm:text-lg"
-              variants={rise}
-              initial="hidden"
-              animate={state}
-              custom={5}
-            >
+            <p className="max-w-xl text-[1.05rem] leading-relaxed text-ink/80 sm:text-lg">
               {hero.summary}
-            </m.p>
-            <m.div
-              className="mt-8 flex flex-wrap items-center gap-3"
-              variants={rise}
-              initial="hidden"
-              animate={state}
-              custom={7}
-            >
+            </p>
+            <div className="mt-8 flex flex-wrap items-center gap-3">
               <Magnetic>
                 <a href="#projects" className="btn btn-primary group">
                   View projects
@@ -140,16 +118,10 @@ export default function Hero() {
                   <ArrowRight className="transition-transform duration-300 group-hover:translate-x-1" />
                 </a>
               </Magnetic>
-            </m.div>
+            </div>
           </div>
 
-          <m.dl
-            className="grid grid-cols-2 gap-6 lg:col-span-5 lg:col-start-8"
-            variants={rise}
-            initial="hidden"
-            animate={state}
-            custom={9}
-          >
+          <dl className="grid grid-cols-2 gap-6 lg:col-span-5 lg:col-start-8">
             {[
               ['Projects', visibleProjects.length],
               ['Live demos', live],
@@ -161,17 +133,12 @@ export default function Hero() {
                 </dd>
               </div>
             ))}
-          </m.dl>
+          </dl>
         </div>
       </div>
 
       {/* Tech ticker: black band */}
-      <m.div
-        className="ticker on-dark relative border-y border-ink bg-ink"
-        initial={{ opacity: 0 }}
-        animate={{ opacity: ready ? 1 : 0 }}
-        transition={{ delay: 1, duration: 0.8 }}
-      >
+      <div className="ticker on-dark relative border-y border-ink bg-ink">
         <div className="overflow-hidden py-3.5" role="presentation">
           <ul className="ticker-track flex w-max items-center gap-10 pr-10">
             {[...TICKER, ...TICKER].map((t, i) => (
@@ -186,7 +153,7 @@ export default function Hero() {
             ))}
           </ul>
         </div>
-      </m.div>
+      </div>
     </section>
   )
 }
