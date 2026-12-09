@@ -55,6 +55,13 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable} ${mono.variable}`}>
       <body>
+        {/* Set before the curtain is painted: repeat visits skip the intro. */}
+        <script
+          dangerouslySetInnerHTML={{
+            __html:
+              "try{if(sessionStorage.getItem('intro-seen')==='1')document.documentElement.setAttribute('data-intro','seen')}catch(e){}",
+          }}
+        />
         <a href="#main" className="skip-link">
           Skip to content
         </a>
