@@ -65,7 +65,7 @@ export default function Hero() {
         <div
           className="absolute inset-0 transition-opacity duration-500"
           style={{
-            backgroundImage: plus('#8B0000'),
+            backgroundImage: plus('#C1121F'),
             opacity: 'var(--on, 0)',
             WebkitMaskImage: 'radial-gradient(240px circle at var(--mx, 50%) var(--my, 40%), #000, transparent 70%)',
             maskImage: 'radial-gradient(240px circle at var(--mx, 50%) var(--my, 40%), #000, transparent 70%)',
