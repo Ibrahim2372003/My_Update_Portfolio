@@ -146,7 +146,7 @@ export const projects = [
       ],
     },
     cover: { variant: 'bars', tone: 'paper', word: 'Publish' },
-    links: { github: gh('social-media-studio'), live: 'https://hima-social-studio.pages.dev' },
+    links: { github: gh('social-media-studio'), live: 'https://social-media-studio-oclt.onrender.com' },
   },
   {
     slug: 'shopping-app',
