@@ -29,8 +29,13 @@ const title = `${profile.name} | ${profile.role}`
 const description =
   'Portfolio of Ibrahim Mohammed, a Junior Full-Stack Developer building tested, accessible web applications with React, Next.js, Node.js, PostgreSQL and AI APIs.'
 
-// No canonical URL, metadataBase or sitemap: they need a confirmed domain.
+// The live domain. When the site moves to a custom domain, change this one
+// constant: metadataBase, the canonical link and the absolute social image URL
+// all follow it. The social image itself comes from ./opengraph-image.js.
+const siteUrl = 'https://hima-portfolio-taupe.vercel.app'
+
 export const metadata = {
+  metadataBase: new URL(siteUrl),
   title: { default: title, template: `%s | ${profile.name}` },
   description,
   applicationName: `${profile.name} portfolio`,
@@ -44,7 +49,15 @@ export const metadata = {
     'PostgreSQL',
     'portfolio',
   ],
-  openGraph: { title, description, type: 'website', siteName: `${profile.name} portfolio` },
+  alternates: { canonical: '/' },
+  openGraph: {
+    title,
+    description,
+    type: 'website',
+    siteName: `${profile.name} portfolio`,
+    url: '/',
+    locale: 'en_US',
+  },
   twitter: { card: 'summary_large_image', title, description },
   robots: { index: true, follow: true },
 }
