@@ -30,15 +30,9 @@ const description =
   'Portfolio of Ibrahim Mohammed, a Junior Full-Stack Developer building tested, accessible web applications with React, Next.js, Node.js, PostgreSQL and AI APIs.'
 
 // The live domain. When the site moves to a custom domain, change this one
-// constant: metadataBase, the canonical link and the absolute og:image URL all
-// follow it.
+// constant: metadataBase, the canonical link and the absolute social image URL
+// all follow it. The social image itself comes from ./opengraph-image.js.
 const siteUrl = 'https://hima-portfolio-taupe.vercel.app'
-const ogImage = {
-  url: '/og-cover.png',
-  width: 1200,
-  height: 630,
-  alt: `${profile.name}, ${profile.role}: full-stack developer building tested, accessible web apps`,
-}
 
 export const metadata = {
   metadataBase: new URL(siteUrl),
@@ -63,9 +57,8 @@ export const metadata = {
     siteName: `${profile.name} portfolio`,
     url: '/',
     locale: 'en_US',
-    images: [ogImage],
   },
-  twitter: { card: 'summary_large_image', title, description, images: [ogImage.url] },
+  twitter: { card: 'summary_large_image', title, description },
   robots: { index: true, follow: true },
 }
 
